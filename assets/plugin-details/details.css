@@ -1,0 +1,41 @@
+.argus-local-details {
+	color: #10252f;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.argus-local-details__lead {
+	font-family: "Stoa Londrina", sans-serif;
+	font-size: 19px;
+	line-height: 1.5;
+}
+
+.argus-local-details h3,
+.argus-local-details h4 {
+	color: #0b5f7b;
+	font-family: "Stoa Londrina", sans-serif;
+}
+
+.argus-local-details li + li {
+	margin-top: 7px;
+}
+
+.argus-local-details__note {
+	background: #f4ead3;
+	border-left: 4px solid #b88936;
+	margin-top: 18px;
+	padding: 13px 16px;
+}
+
+@media (max-width: 600px) {
+	.argus-local-details__lead {
+		font-size: 17px;
+	}
+}
+
+@font-face { font-family: "Stoa Londrina"; src: url("../fonts/LondrinaSolid-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* The banner contains the branded title. Keep core's heading accessible without duplication. */
+#plugin-information-title.with-banner h2 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+#plugin-information-title.with-banner .vignette { display: none; }
+.argus-local-details h3, .argus-local-details h4 { color: #23282d; font-size: 22px; font-weight: 400; }
