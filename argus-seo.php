@@ -3,7 +3,7 @@
  * Plugin Name: Argus SEO
  * Plugin URI:  https://wpheroes.gr/plugins/argus-seo/
  * Description: Smart SEO analysis, metadata workflows, and optional AI-assisted suggestions for WordPress.
- * Version:     1.6.0
+ * Version:     1.6.1
  * Requires at least: 6.5
  * Requires PHP: 8.2
  * Author:      WP Heroes
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARGUS_PANOPTES_VERSION', '1.6.0' );
+define( 'ARGUS_PANOPTES_VERSION', '1.6.1' );
 define( 'ARGUS_PANOPTES_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARGUS_PANOPTES_URL', plugin_dir_url( __FILE__ ) );
 

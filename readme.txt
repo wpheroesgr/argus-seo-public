@@ -4,7 +4,7 @@ Tags: seo, metadata, woocommerce, ai, content optimization
 Requires at least: 6.5
 Tested up to: 6.9.4
 Requires PHP: 8.2
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,11 @@ Yes. Argus SEO includes product-aware auditing and SEO workflows for products, p
 == Changelog ==
 
 <!-- ARGUS:CHANGELOG:START -->
+= 1.6.1 =
+
+* Update the Stoa artwork and Kirke module card.
+* Include Kirke in the group illustration and link the card to its installed plugin folder.
+
 = 1.6.0 =
 
 * Add evidence-based AI editorial review, editor actions and background batches to Argus SEO.
@@ -107,7 +112,7 @@ Yes. Argus SEO includes product-aware auditing and SEO workflows for products, p
 == Upgrade Notice ==
 
 <!-- ARGUS:UPGRADE_NOTICE:START -->
-= 1.6.0 =
+= 1.6.1 =
 
-Add evidence-based AI editorial review, editor actions and background batches to Argus SEO.
+Update the Stoa artwork and Kirke module card.
 <!-- ARGUS:UPGRADE_NOTICE:END -->
