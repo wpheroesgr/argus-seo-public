@@ -36,7 +36,7 @@ final class Argus_Panoptes_AI_Connections {
 	 */
 	public function handle_test_request() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to test Panoptes AI connections.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to test Argus AI connections.', 'argus-seo' ) );
 		}
 
 		check_admin_referer( 'argus_panoptes_test_ai_connection' );
@@ -283,12 +283,12 @@ final class Argus_Panoptes_AI_Connections {
 		$message        = ! empty( $result['success'] )
 			? sprintf(
 				/* translators: %s: provider label. */
-				__( 'Panoptes AI connection test passed for %s.', 'argus-seo' ),
+				__( 'Argus AI connection test passed for %s.', 'argus-seo' ),
 				$provider_label
 			)
 			: sprintf(
 				/* translators: %s: provider label. */
-				__( 'Panoptes AI connection test failed for %s.', 'argus-seo' ),
+				__( 'Argus AI connection test failed for %s.', 'argus-seo' ),
 				$provider_label
 			);
 

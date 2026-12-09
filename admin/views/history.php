@@ -36,10 +36,10 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 <div class="wrap argus-seo-dashboard argus-seo-history-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Memory', 'argus-seo' ); ?></p>
-		<h1><?php esc_html_e( 'Panoptes Scan History', 'argus-seo' ); ?></h1>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Memory', 'argus-seo' ); ?></p>
+		<h1><?php esc_html_e( 'Argus Scan History', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
-			<?php esc_html_e( 'Review stored site snapshots, compare score and issue totals over time, and inspect the saved findings from each Panoptes run.', 'argus-seo' ); ?>
+			<?php esc_html_e( 'Review stored site snapshots, compare score and issue totals over time, and inspect the saved findings from each Argus run.', 'argus-seo' ); ?>
 		</p>
 	</div>
 
@@ -53,7 +53,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 					<?php esc_html_e( 'Scan now', 'argus-seo' ); ?>
 				</button>
 			</div>
-			<p class="argus-seo-card-copy"><?php esc_html_e( 'Run a fresh Panoptes scan from the history screen and capture a new snapshot without leaving this page.', 'argus-seo' ); ?></p>
+			<p class="argus-seo-card-copy"><?php esc_html_e( 'Run a fresh Argus scan from the history screen and capture a new snapshot without leaving this page.', 'argus-seo' ); ?></p>
 			<p><label><input type="checkbox" class="argus-seo-scan-ai-consent" /> <?php esc_html_e( 'Use configured AI for this scan: send eligible public content snippets, metadata, URLs, and product type and category names to the provider saved in Settings. Auto does not authorize AI. Provider charges may apply. Leave unchecked for a local-only scan.', 'argus-seo' ); ?></label> <a href="<?php echo esc_url( admin_url( 'admin.php?page=argus-seo-settings' ) ); ?>"><?php esc_html_e( 'Review AI data and provider terms', 'argus-seo' ); ?></a></p>
 			<div class="argus-seo-import-progress argus-seo-history-progress" hidden>
 				<div class="argus-seo-import-progress-bar">
@@ -61,7 +61,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 				</div>
 				<div class="argus-seo-import-progress-meta">
 					<strong class="argus-seo-import-progress-percent argus-seo-history-progress-percent">0%</strong>
-					<span class="argus-seo-import-progress-status argus-seo-history-progress-status"><?php esc_html_e( 'Ready to run a fresh Panoptes scan snapshot.', 'argus-seo' ); ?></span>
+					<span class="argus-seo-import-progress-status argus-seo-history-progress-status"><?php esc_html_e( 'Ready to run a fresh Argus scan snapshot.', 'argus-seo' ); ?></span>
 				</div>
 			</div>
 		</div>
@@ -210,7 +210,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 				</h2>
 			</div>
 			<p class="argus-seo-card-copy">
-				<?php esc_html_e( 'These are the saved findings captured during the selected Panoptes snapshot. Use them as your stable audit trail even if the live content changes later.', 'argus-seo' ); ?>
+				<?php esc_html_e( 'These are the saved findings captured during the selected Argus snapshot. Use them as your stable audit trail even if the live content changes later.', 'argus-seo' ); ?>
 			</p>
 			<?php if ( count( $findings ) < (int) ( $selected_scan['issue_total'] ?? 0 ) ) : ?>
 				<p class="argus-seo-card-copy">

@@ -24,7 +24,7 @@ $argus_return_url  = add_query_arg(
 <div class="wrap argus-seo-dashboard argus-seo-bulk-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Workbench', 'argus-seo' ); ?></p>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Workbench', 'argus-seo' ); ?></p>
 		<h1><?php esc_html_e( 'Bulk SEO Editor', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
 			<?php

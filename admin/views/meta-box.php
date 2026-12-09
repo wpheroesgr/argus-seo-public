@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="argus-seo-metabox">
 	<p class="argus-seo-metabox-intro">
-		<strong><?php esc_html_e( 'Panoptes says:', 'argus-seo' ); ?></strong>
+		<strong><?php esc_html_e( 'Argus says:', 'argus-seo' ); ?></strong>
 		<?php if ( ! empty( $is_assistant_mode ) ) : ?>
-			<?php esc_html_e( 'This panel works as a suggestion assistant. Panoptes can push metadata into the active SEO plugin, but it is not a second frontend SEO output.', 'argus-seo' ); ?>
+			<?php esc_html_e( 'This panel works as a suggestion assistant. Argus can push metadata into the active SEO plugin, but it is not a second frontend SEO output.', 'argus-seo' ); ?>
 		<?php else : ?>
 			<?php esc_html_e( 'Use this panel to manage the SEO title and meta description for the current entry.', 'argus-seo' ); ?>
 		<?php endif; ?>
@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			echo esc_html(
 				sprintf(
 					/* translators: %s: active SEO target. */
-					__( '%s owns the frontend SEO metadata. Panoptes only suggests or writes values into that target; search engines may rewrite search-result text.', 'argus-seo' ),
+					__( '%s owns the frontend SEO metadata. Argus only suggests or writes values into that target; search engines may rewrite search-result text.', 'argus-seo' ),
 					isset( $meta_context['integration_label'] ) ? $meta_context['integration_label'] : __( 'the active SEO plugin', 'argus-seo' )
 				)
 			);

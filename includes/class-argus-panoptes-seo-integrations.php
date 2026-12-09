@@ -15,7 +15,7 @@ require_once __DIR__ . '/class-argus-panoptes-seo-mode.php';
 require_once __DIR__ . '/class-argus-panoptes-native-seo.php';
 
 /**
- * Route Panoptes metadata to supported SEO plugins or to native fallback meta.
+ * Route Argus metadata to supported SEO plugins or to native fallback meta.
  */
 final class Argus_Panoptes_SEO_Integrations {
 
@@ -468,7 +468,7 @@ final class Argus_Panoptes_SEO_Integrations {
 			Argus_Panoptes_Logger::info(
 				'activity',
 				'manual_seo_meta_import_completed',
-				__( 'Panoptes completed a manual SEO metadata import.', 'argus-seo' ),
+				__( 'Argus completed a manual SEO metadata import.', 'argus-seo' ),
 				array(
 					'source'       => isset( $integration['key'] ) ? (string) $integration['key'] : '',
 					'source_label' => isset( $integration['label'] ) ? (string) $integration['label'] : '',
@@ -605,7 +605,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Return the editor post types supported by Panoptes metadata tools.
+	 * Return the editor post types supported by Argus metadata tools.
 	 *
 	 * @return string[]
 	 */
@@ -613,7 +613,7 @@ final class Argus_Panoptes_SEO_Integrations {
 		$post_types = Argus_Panoptes_Settings::get_supported_analysis_post_types();
 
 		/**
-		 * Filter the post types that should expose the Panoptes metadata panel.
+		 * Filter the post types that should expose the Argus metadata panel.
 		 *
 		 * @param string[] $post_types Supported editor post types.
 		 */
@@ -639,7 +639,7 @@ final class Argus_Panoptes_SEO_Integrations {
 		);
 
 		/**
-		 * Filter the taxonomy terms that should expose Panoptes taxonomy SEO tools.
+		 * Filter the taxonomy terms that should expose Argus taxonomy SEO tools.
 		 *
 		 * @param string[] $taxonomies Supported taxonomy slugs.
 		 */
@@ -663,7 +663,7 @@ final class Argus_Panoptes_SEO_Integrations {
 		);
 
 		/**
-		 * Filter taxonomy candidates that should expose Panoptes taxonomy SEO tools.
+		 * Filter taxonomy candidates that should expose Argus taxonomy SEO tools.
 		 *
 		 * @param string[] $taxonomies Supported taxonomy hook candidates.
 		 */
@@ -673,7 +673,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Return whether one taxonomy is currently supported by Panoptes.
+	 * Return whether one taxonomy is currently supported by Argus.
 	 *
 	 * @param string $taxonomy Taxonomy slug.
 	 * @return bool
@@ -683,7 +683,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Override the document title when Panoptes native metadata is active.
+	 * Override the document title when Argus native metadata is active.
 	 *
 	 * @param string $title Current document title.
 	 * @return string
@@ -1053,7 +1053,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Return whether Panoptes native metadata is the active target.
+	 * Return whether Argus native metadata is the active target.
 	 *
 	 * @return bool
 	 */
@@ -1097,7 +1097,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Sync source metadata into the Panoptes-owned store when values are present.
+	 * Sync source metadata into the Argus-owned store when values are present.
 	 *
 	 * @param int                   $post_id            Post ID.
 	 * @param string                $source_title       Source SEO title.
@@ -1132,7 +1132,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Sync source term metadata into the Panoptes-owned term store when values are present.
+	 * Sync source term metadata into the Argus-owned term store when values are present.
 	 *
 	 * @param int                   $term_id             Term ID.
 	 * @param string                $source_title        Source SEO title.
@@ -1425,7 +1425,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Migrate one small batch of source metadata into the Panoptes store.
+	 * Migrate one small batch of source metadata into the Argus store.
 	 *
 	 * @param array<string, mixed> $integration Integration definition.
 	 * @param int                  $limit       Maximum posts to migrate.
@@ -1588,7 +1588,7 @@ final class Argus_Panoptes_SEO_Integrations {
 	}
 
 	/**
-	 * Migrate one small batch of term metadata into the Panoptes term store.
+	 * Migrate one small batch of term metadata into the Argus term store.
 	 *
 	 * @param array<string, mixed> $integration Integration definition.
 	 * @param int                  $limit       Maximum terms to migrate.
@@ -1859,7 +1859,7 @@ final class Argus_Panoptes_SEO_Integrations {
 		if ( $total_found <= 0 ) {
 			return sprintf(
 				/* translators: %s: source label. */
-				__( 'Panoptes did not find any metadata to import from %s.', 'argus-seo' ),
+				__( 'Argus did not find any metadata to import from %s.', 'argus-seo' ),
 				isset( $integration['label'] ) ? (string) $integration['label'] : __( 'the selected source', 'argus-seo' )
 			);
 		}
@@ -1867,7 +1867,7 @@ final class Argus_Panoptes_SEO_Integrations {
 		if ( $is_complete ) {
 			return sprintf(
 				/* translators: 1: processed posts, 2: source label. */
-				__( 'Import complete. Panoptes synchronized %1$d entries from %2$s.', 'argus-seo' ),
+				__( 'Import complete. Argus synchronized %1$d entries from %2$s.', 'argus-seo' ),
 				$processed,
 				isset( $integration['label'] ) ? (string) $integration['label'] : __( 'the selected source', 'argus-seo' )
 			);

@@ -22,7 +22,7 @@ if ( ! empty( $is_edit_screen ) ) :
 				<input type="hidden" name="argus_panoptes_term_seo_description_original" value="<?php echo esc_attr( isset( $meta_context['description'] ) ? $meta_context['description'] : '' ); ?>" />
 
 				<div class="argus-seo-term-panel-header">
-					<p class="argus-seo-term-panel-eyebrow"><?php esc_html_e( 'Panoptes Archive SEO', 'argus-seo' ); ?></p>
+					<p class="argus-seo-term-panel-eyebrow"><?php esc_html_e( 'Argus Archive SEO', 'argus-seo' ); ?></p>
 					<h3 class="argus-seo-term-panel-title">
 						<?php
 						echo esc_html(
@@ -37,7 +37,7 @@ if ( ! empty( $is_edit_screen ) ) :
 				</div>
 
 				<p class="argus-seo-term-copy">
-					<strong><?php esc_html_e( 'Panoptes says:', 'argus-seo' ); ?></strong>
+					<strong><?php esc_html_e( 'Argus says:', 'argus-seo' ); ?></strong>
 					<?php esc_html_e( 'Use this panel to improve the SEO title and meta description for this archive term.', 'argus-seo' ); ?>
 				</p>
 
@@ -61,7 +61,7 @@ if ( ! empty( $is_edit_screen ) ) :
 							echo esc_html(
 								sprintf(
 									/* translators: %s: active SEO target label. */
-									__( 'Google will use the frontend SEO output rendered by %s. Panoptes reads and writes the archive metadata inside that active target.', 'argus-seo' ),
+									__( 'Google will use the frontend SEO output rendered by %s. Argus reads and writes the archive metadata inside that active target.', 'argus-seo' ),
 									isset( $meta_context['integration_label'] ) ? (string) $meta_context['integration_label'] : $active_integration_label
 								)
 							);
@@ -174,7 +174,7 @@ else :
 			<?php wp_nonce_field( $nonce_action, 'argus_panoptes_term_panel_nonce' ); ?>
 
 			<div class="argus-seo-term-panel-header">
-				<p class="argus-seo-term-panel-eyebrow"><?php esc_html_e( 'Panoptes Archive SEO', 'argus-seo' ); ?></p>
+				<p class="argus-seo-term-panel-eyebrow"><?php esc_html_e( 'Argus Archive SEO', 'argus-seo' ); ?></p>
 				<h3 class="argus-seo-term-panel-title">
 					<?php
 					echo esc_html(
@@ -189,8 +189,8 @@ else :
 			</div>
 
 			<p class="argus-seo-term-copy">
-				<strong><?php esc_html_e( 'Panoptes says:', 'argus-seo' ); ?></strong>
-				<?php esc_html_e( 'Set the archive SEO title and meta description now, then Panoptes can generate better suggestions after the first save.', 'argus-seo' ); ?>
+				<strong><?php esc_html_e( 'Argus says:', 'argus-seo' ); ?></strong>
+				<?php esc_html_e( 'Set the archive SEO title and meta description now, then Argus can generate better suggestions after the first save.', 'argus-seo' ); ?>
 			</p>
 
 			<div class="argus-seo-term-grid argus-seo-term-grid-add">
@@ -203,7 +203,7 @@ else :
 				<div class="argus-seo-term-card">
 					<label class="argus-seo-term-label" for="argus-panoptes-term-seo-description"><?php esc_html_e( 'Argus Meta Description', 'argus-seo' ); ?></label>
 					<textarea id="argus-panoptes-term-seo-description" name="argus_panoptes_term_seo_description" rows="4" class="argus-seo-term-textarea"></textarea>
-					<p class="argus-seo-term-action-note"><?php esc_html_e( 'Optional custom meta description for this archive term. Save once and Panoptes will also generate suggestions for it.', 'argus-seo' ); ?></p>
+					<p class="argus-seo-term-action-note"><?php esc_html_e( 'Optional custom meta description for this archive term. Save once and Argus will also generate suggestions for it.', 'argus-seo' ); ?></p>
 				</div>
 			</div>
 		</div>

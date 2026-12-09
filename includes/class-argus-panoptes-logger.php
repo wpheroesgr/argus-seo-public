@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Write structured Panoptes logs into the local WordPress database.
+ * Write structured Argus logs into the local WordPress database.
  */
 final class Argus_Panoptes_Logger {
 

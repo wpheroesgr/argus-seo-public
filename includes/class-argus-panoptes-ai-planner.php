@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Build provider and model recommendations for Panoptes AI.
+ * Build provider and model recommendations for Argus AI.
  */
 final class Argus_Panoptes_AI_Planner {
 
@@ -60,13 +60,13 @@ final class Argus_Panoptes_AI_Planner {
 				'analysis_scale_label'       => __( 'No AI calls', 'argus-seo' ),
 				'estimated_tokens_scanned'   => 0,
 				'estimated_tokens_full'      => 0,
-				'strategy_message'           => __( 'Simple Scan is active. Panoptes is using deterministic SEO checks only and is not sending content to any AI provider in this mode.', 'argus-seo' ),
+				'strategy_message'           => __( 'Simple Scan is active. Argus is using deterministic SEO checks only and is not sending content to any AI provider in this mode.', 'argus-seo' ),
 				'current_mode_summary'       => __( 'Fast checks only', 'argus-seo' ),
 				'recommended_mode'           => $recommended_mode,
 				'recommended_mode_label'     => $this->get_scan_mode_label( $recommended_mode, $scan_mode_choices ),
 				'recommended_mode_reason'    => $this->get_recommended_scan_mode_reason( $recommended_mode, $profile, $estimated_tokens_full, $site_score ),
 				'usage_label'                => __( 'No AI usage in this mode', 'argus-seo' ),
-				'usage_hint'                 => __( 'Panoptes is only using built-in SEO rules in this scan.', 'argus-seo' ),
+				'usage_hint'                 => __( 'Argus is only using built-in SEO rules in this scan.', 'argus-seo' ),
 				'load_bar_percent'           => 0,
 				'load_bar_label'             => __( 'No AI load', 'argus-seo' ),
 				'profile_type'               => isset( $profile['type'] ) ? $profile['type'] : 'presentation',
@@ -76,7 +76,7 @@ final class Argus_Panoptes_AI_Planner {
 				'recommended_provider_label' => __( 'No AI in this mode', 'argus-seo' ),
 				'recommended_model'          => '',
 				'recommended_model_label'    => __( 'No AI in this mode', 'argus-seo' ),
-				'recommended_reason'         => __( 'Panoptes skips AI planning entirely in Simple Scan so the review stays lightweight and deterministic.', 'argus-seo' ),
+				'recommended_reason'         => __( 'Argus skips AI planning entirely in Simple Scan so the review stays lightweight and deterministic.', 'argus-seo' ),
 				'task_plans'                 => array(),
 				'provider_readiness'         => $readiness,
 			);
@@ -84,7 +84,7 @@ final class Argus_Panoptes_AI_Planner {
 
 		return array(
 			'provider_mode'              => $provider_mode,
-			'provider_mode_label'        => 'manual' === $provider_mode ? __( 'Manual provider choice', 'argus-seo' ) : __( 'Panoptes recommendation mode', 'argus-seo' ),
+			'provider_mode_label'        => 'manual' === $provider_mode ? __( 'Manual provider choice', 'argus-seo' ) : __( 'Argus recommendation mode', 'argus-seo' ),
 			'current_mode_label'         => $this->get_scan_mode_label( $scan_mode, $scan_mode_choices ),
 			'preferred_provider'         => $preferred,
 			'preferred_provider_label'   => $provider_label,
@@ -236,7 +236,7 @@ final class Argus_Panoptes_AI_Planner {
 			'estimated_cost' => 0,
 			'plan_score'     => 0,
 			'ready'          => false,
-			'reason'         => __( 'The estimated workload is too large for a single pass. Panoptes should split the analysis into smaller batches.', 'argus-seo' ),
+			'reason'         => __( 'The estimated workload is too large for a single pass. Argus should split the analysis into smaller batches.', 'argus-seo' ),
 		);
 	}
 
@@ -372,26 +372,26 @@ final class Argus_Panoptes_AI_Planner {
 	 */
 	private function build_candidate_reason( $task_type, $provider, $model, $input_with_buffer, $site_score ) {
 		if ( 'site_audit' === $task_type && 'gemini' === $provider ) {
-			return __( 'Panoptes recommends this model because the site audit benefits from long-context headroom and efficient large-batch processing.', 'argus-seo' );
+			return __( 'Argus recommends this model because the site audit benefits from long-context headroom and efficient large-batch processing.', 'argus-seo' );
 		}
 
 		if ( 'product_rewrite' === $task_type && 'claude' === $provider ) {
-			return __( 'Panoptes recommends this model because product rewrite tasks benefit from stronger editorial reasoning and rich copy refinement.', 'argus-seo' );
+			return __( 'Argus recommends this model because product rewrite tasks benefit from stronger editorial reasoning and rich copy refinement.', 'argus-seo' );
 		}
 
 		if ( 'meta_generation' === $task_type && 'chatgpt' === $provider && 'gpt-5-mini' === $model['model_id'] ) {
-			return __( 'Panoptes recommends this model because it balances structured outputs, speed, and low token cost for repeated metadata generation.', 'argus-seo' );
+			return __( 'Argus recommends this model because it balances structured outputs, speed, and low token cost for repeated metadata generation.', 'argus-seo' );
 		}
 
 		if ( $site_score < 70 && (int) $model['quality_score'] >= 8 ) {
-			return __( 'Panoptes leans toward a stronger reasoning model here because the current site score suggests the content needs deeper review.', 'argus-seo' );
+			return __( 'Argus leans toward a stronger reasoning model here because the current site score suggests the content needs deeper review.', 'argus-seo' );
 		}
 
 		if ( $input_with_buffer > 250000 ) {
-			return __( 'Panoptes recommends this model because the estimated workload is large enough that context headroom matters more than raw output speed.', 'argus-seo' );
+			return __( 'Argus recommends this model because the estimated workload is large enough that context headroom matters more than raw output speed.', 'argus-seo' );
 		}
 
-		return __( 'Panoptes recommends this model because it fits the current workload while keeping cost and latency under control.', 'argus-seo' );
+		return __( 'Argus recommends this model because it fits the current workload while keeping cost and latency under control.', 'argus-seo' );
 	}
 
 	/**
@@ -407,7 +407,7 @@ final class Argus_Panoptes_AI_Planner {
 		if ( 'manual' === $provider_mode ) {
 			return sprintf(
 				/* translators: 1: provider label, 2: model label. */
-				__( 'Manual mode is active. Panoptes will prefer %1$s using %2$s, and chunk the workload when the projected token load gets too close to the model limits.', 'argus-seo' ),
+				__( 'Manual mode is active. Argus will prefer %1$s using %2$s, and chunk the workload when the projected token load gets too close to the model limits.', 'argus-seo' ),
 				$provider_label,
 				$primary_plan['model_label']
 			);
@@ -416,7 +416,7 @@ final class Argus_Panoptes_AI_Planner {
 		if ( $estimated_tokens_full >= 400000 ) {
 			return sprintf(
 				/* translators: 1: provider label, 2: model label. */
-				__( 'Panoptes recommends %1$s with %2$s because the site is large enough that long-context batching matters more than a single premium pass.', 'argus-seo' ),
+				__( 'Argus recommends %1$s with %2$s because the site is large enough that long-context batching matters more than a single premium pass.', 'argus-seo' ),
 				$primary_plan['provider_label'],
 				$primary_plan['model_label']
 			);
@@ -424,7 +424,7 @@ final class Argus_Panoptes_AI_Planner {
 
 		return sprintf(
 			/* translators: 1: provider label, 2: model label. */
-			__( 'Panoptes recommends %1$s with %2$s for the current site size, score profile, and estimated token demand.', 'argus-seo' ),
+			__( 'Argus recommends %1$s with %2$s for the current site size, score profile, and estimated token demand.', 'argus-seo' ),
 			$primary_plan['provider_label'],
 			$primary_plan['model_label']
 		);
@@ -674,10 +674,10 @@ final class Argus_Panoptes_AI_Planner {
 			$load_label    = 'simple' === $scan_mode ? __( 'No AI in this mode', 'argus-seo' ) : $this->get_usage_label( $estimated_tokens, $estimated_tokens );
 			$summary       = $this->get_task_usage_summary( $task_type, $scan_mode, $estimated_tokens );
 			$provider_line = 'simple' === $scan_mode
-				? __( 'Panoptes keeps this task deterministic in Simple Scan.', 'argus-seo' )
+				? __( 'Argus keeps this task deterministic in Simple Scan.', 'argus-seo' )
 				: sprintf(
 					/* translators: 1: provider label, 2: model label. */
-					__( 'If AI is needed here, Panoptes would use %1$s with %2$s.', 'argus-seo' ),
+					__( 'If AI is needed here, Argus would use %1$s with %2$s.', 'argus-seo' ),
 					$provider,
 					$model
 				);
@@ -736,14 +736,14 @@ final class Argus_Panoptes_AI_Planner {
 		}
 
 		if ( 'meta_generation' === $task_type ) {
-			return __( 'Used when Panoptes drafts or improves SEO titles and meta descriptions.', 'argus-seo' );
+			return __( 'Used when Argus drafts or improves SEO titles and meta descriptions.', 'argus-seo' );
 		}
 
 		if ( 'product_rewrite' === $task_type ) {
 			return __( 'Used for deeper product copy and merchandising review when product content needs extra guidance.', 'argus-seo' );
 		}
 
-		return __( 'Used when Panoptes reviews the main page, post, and product content in an AI-assisted scan.', 'argus-seo' );
+		return __( 'Used when Argus reviews the main page, post, and product content in an AI-assisted scan.', 'argus-seo' );
 	}
 
 	/**

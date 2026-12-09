@@ -282,7 +282,7 @@ final class Argus_Panoptes_Settings {
 			),
 			'smart'  => array(
 				'label'       => __( 'Smart Scan', 'argus-seo' ),
-				'description' => __( 'Panoptes audits with rules first, then uses AI only where it adds value.', 'argus-seo' ),
+				'description' => __( 'Argus audits with rules first, then uses AI only where it adds value.', 'argus-seo' ),
 				'detail'      => __( 'Best default for most sites because it balances clarity, speed, and useful recommendations.', 'argus-seo' ),
 				'eyebrow'     => __( 'Recommended', 'argus-seo' ),
 				'speed'       => __( 'Balanced', 'argus-seo' ),
@@ -291,7 +291,7 @@ final class Argus_Panoptes_Settings {
 			),
 			'full'   => array(
 				'label'       => __( 'Full AI Review', 'argus-seo' ),
-				'description' => __( 'Panoptes leans much more heavily on AI and reviews more entries per scan.', 'argus-seo' ),
+				'description' => __( 'Argus leans much more heavily on AI and reviews more entries per scan.', 'argus-seo' ),
 				'detail'      => __( 'Best when you want deeper AI judgment, richer rewrite suggestions, and a heavier review pass.', 'argus-seo' ),
 				'eyebrow'     => __( 'Deepest mode', 'argus-seo' ),
 				'speed'       => __( 'Deep', 'argus-seo' ),
@@ -509,11 +509,11 @@ final class Argus_Panoptes_Settings {
 			'provider_route_label'    => self::get_ai_provider_route_label( $options ),
 			'analysis_mode_choices'   => array(
 				'heuristic' => __( 'Use deterministic checks only', 'argus-seo' ),
-				'hybrid'    => __( 'Blend Panoptes rules with AI judgment', 'argus-seo' ),
+				'hybrid'    => __( 'Blend Argus rules with AI judgment', 'argus-seo' ),
 				'ai'        => __( 'Lean more heavily on AI judgment', 'argus-seo' ),
 			),
 			'provider_mode_choices'   => array(
-				'recommended' => __( 'Panoptes recommends the best provider later', 'argus-seo' ),
+				'recommended' => __( 'Argus recommends the best provider later', 'argus-seo' ),
 				'manual'      => __( 'I will choose the provider manually', 'argus-seo' ),
 			),
 			'task_preference_choices' => array(
@@ -696,7 +696,7 @@ final class Argus_Panoptes_Settings {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'settings_saved',
-			__( 'Panoptes settings were updated.', 'argus-seo' ),
+			__( 'Argus settings were updated.', 'argus-seo' ),
 			$this->get_settings_log_context( $previous_options, $options )
 		);
 
@@ -727,7 +727,7 @@ final class Argus_Panoptes_Settings {
 		if ( 'error' === sanitize_key( wp_unslash( $_GET['argus_panoptes_settings_saved'] ) ) ) {
 			return array(
 				'success' => false,
-				'message' => __( 'Panoptes settings could not be fully saved because of a database error. Review the values below and try again.', 'argus-seo' ),
+				'message' => __( 'Argus settings could not be fully saved because of a database error. Review the values below and try again.', 'argus-seo' ),
 			);
 		}
 
@@ -756,7 +756,7 @@ final class Argus_Panoptes_Settings {
 
 		return array(
 			'success' => true,
-			'message' => __( 'Panoptes settings were saved successfully.', 'argus-seo' ),
+			'message' => __( 'Argus settings were saved successfully.', 'argus-seo' ),
 		);
 	}
 

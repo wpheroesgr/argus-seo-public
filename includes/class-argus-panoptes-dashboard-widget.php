@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Render a lightweight Panoptes snapshot on the main WordPress dashboard.
+ * Render a lightweight Argus snapshot on the main WordPress dashboard.
  */
 final class Argus_Panoptes_Dashboard_Widget {
 
@@ -90,7 +90,7 @@ final class Argus_Panoptes_Dashboard_Widget {
 					<strong><?php echo esc_html( isset( $widget_data['profile_label'] ) ? $widget_data['profile_label'] : __( 'Unknown', 'argus-seo' ) ); ?></strong>
 				</div>
 				<div class="argus-seo-wp-widget-stat">
-					<span class="argus-seo-wp-widget-label"><?php esc_html_e( 'Panoptes Score', 'argus-seo' ); ?></span>
+					<span class="argus-seo-wp-widget-label"><?php esc_html_e( 'Argus Score', 'argus-seo' ); ?></span>
 					<strong class="argus-seo-wp-widget-score argus-seo-wp-widget-score-<?php echo esc_attr( $score_tone ); ?>">
 						<?php echo esc_html( number_format_i18n( isset( $latest_scan['site_score'] ) ? (int) $latest_scan['site_score'] : 0 ) ); ?>/100
 					</strong>
@@ -141,7 +141,7 @@ final class Argus_Panoptes_Dashboard_Widget {
 		?>
 		<div class="argus-seo-wp-widget">
 			<p class="argus-seo-wp-widget-empty">
-				<?php esc_html_e( 'Panoptes has not stored a scan snapshot yet. Run a scan from Scan History to generate the first audit.', 'argus-seo' ); ?>
+				<?php esc_html_e( 'Argus has not stored a scan snapshot yet. Run a scan from Scan History to generate the first audit.', 'argus-seo' ); ?>
 			</p>
 			<ul class="argus-seo-wp-widget-meta">
 				<li>

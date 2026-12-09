@@ -35,7 +35,7 @@ function argus_panoptes_uninstall_site() {
 		delete_option( $option );
 	}
 
-	foreach ( array( '_argus_panoptes_meta_title', '_argus_panoptes_meta_description', '_argus_panoptes_ai_review_cache' ) as $meta_key ) {
+	foreach ( array( '_argus_panoptes_meta_title', '_argus_panoptes_meta_description', '_argus_panoptes_ai_review_cache', '_argus_panoptes_native_custom_json_ld' ) as $meta_key ) {
 		delete_metadata( 'post', 0, $meta_key, '', true );
 	}
 

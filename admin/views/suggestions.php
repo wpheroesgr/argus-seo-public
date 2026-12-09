@@ -19,8 +19,8 @@ $active_target     = isset( $suggestions_data['active_target'] ) ? $suggestions_
 <div class="wrap argus-seo-dashboard argus-seo-suggestions-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Workflow', 'argus-seo' ); ?></p>
-		<h1><?php esc_html_e( 'Panoptes Suggestions Center', 'argus-seo' ); ?></h1>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Workflow', 'argus-seo' ); ?></p>
+		<h1><?php esc_html_e( 'Argus Suggestions Center', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
 			<?php esc_html_e( 'Review stored title and description recommendations, then apply or dismiss them for posts, pages, and products.', 'argus-seo' ); ?>
 		</p>
@@ -29,7 +29,7 @@ $active_target     = isset( $suggestions_data['active_target'] ) ? $suggestions_
 			echo esc_html(
 				sprintf(
 					/* translators: %s: active SEO target label. */
-					__( 'Panoptes will write applied suggestions to: %s', 'argus-seo' ),
+					__( 'Argus will write applied suggestions to: %s', 'argus-seo' ),
 					$active_target
 				)
 			);
@@ -115,7 +115,7 @@ $active_target     = isset( $suggestions_data['active_target'] ) ? $suggestions_
 
 	<?php if ( empty( $suggestions ) ) : ?>
 		<div class="argus-seo-card argus-seo-issues">
-			<p class="argus-seo-card-copy"><?php esc_html_e( 'Panoptes does not have stored suggestions for the current filter set yet. Run a scan from Scan History or broaden the filters.', 'argus-seo' ); ?></p>
+			<p class="argus-seo-card-copy"><?php esc_html_e( 'Argus does not have stored suggestions for the current filter set yet. Run a scan from Scan History or broaden the filters.', 'argus-seo' ); ?></p>
 		</div>
 	<?php else : ?>
 		<form method="post" action="<?php echo esc_url( $suggestions_center->get_action_url() ); ?>" class="argus-seo-card argus-seo-issues argus-seo-suggestions-queue-card">
@@ -146,7 +146,7 @@ $active_target     = isset( $suggestions_data['active_target'] ) ? $suggestions_
 							</th>
 							<th scope="col"><?php esc_html_e( 'Content', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Current Meta', 'argus-seo' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Panoptes Suggestions', 'argus-seo' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Argus Suggestions', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Status', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Actions', 'argus-seo' ); ?></th>
 						</tr>
@@ -255,7 +255,7 @@ $active_target     = isset( $suggestions_data['active_target'] ) ? $suggestions_
 													)
 												);
 											} else {
-												esc_html_e( 'Planner target: Panoptes local heuristics', 'argus-seo' );
+												esc_html_e( 'Planner target: Argus local heuristics', 'argus-seo' );
 											}
 											?>
 										</p>

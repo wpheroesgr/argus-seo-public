@@ -14,6 +14,9 @@ final class Argus_Panoptes_Native_Controls {
 	private const NONCE  = 'argus_panoptes_native_controls';
 	private const PREFIX = '_argus_panoptes_native_';
 
+	/** Post meta key shared with the native schema renderer. */
+	public const CUSTOM_JSON_LD_META = self::PREFIX . 'custom_json_ld';
+
 	/** Register editor hooks after public taxonomies are available. */
 	public function register() {
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
@@ -103,6 +106,61 @@ final class Argus_Panoptes_Native_Controls {
 			echo '<p><label><input type="checkbox" name="argus_native[' . esc_attr( $key ) . ']" value="1" ' . checked( '1', (string) $get( $id, self::PREFIX . $key, true ), false ) . ' /> ' . esc_html( $label ) . '</label></p>';
 		}
 		echo '<p class="description">' . esc_html__( 'Noindex also removes this item from the sitemap. Sitemap exclusion alone does not prevent indexing. Existing WordPress privacy and noindex rules are never weakened.', 'argus-seo' ) . '</p>';
+		if ( ! $term ) {
+			$this->render_custom_json_ld( $id );
+		}
+	}
+
+	/**
+	 * Render the post-only field and any validation error from its last save.
+	 *
+	 * @param int $id Post ID.
+	 */
+	private function render_custom_json_ld( $id ) {
+		$notice_key    = $this->custom_json_ld_notice_key( $id );
+		$invalid       = (bool) get_transient( $notice_key );
+		$error_message = __( 'Enter valid JSON with an object or array at the top level, or leave this field empty.', 'argus-seo' );
+		if ( $invalid ) {
+			delete_transient( $notice_key );
+		}
+
+		echo '<p><label for="argus-native-custom-json-ld"><strong>' . esc_html__( 'Custom structured data (JSON-LD)', 'argus-seo' ) . '</strong></label></p>';
+		echo '<textarea class="widefat code" id="argus-native-custom-json-ld" name="argus_native[custom_json_ld]" rows="8" spellcheck="false" aria-describedby="argus-native-custom-json-ld-help argus-native-custom-json-ld-error" aria-invalid="' . esc_attr( $invalid ? 'true' : 'false' ) . '">' . esc_textarea( get_post_meta( $id, self::CUSTOM_JSON_LD_META, true ) ) . '</textarea>';
+		echo '<p class="description" id="argus-native-custom-json-ld-help">' . esc_html__( 'Paste the JSON only, without script tags. It is added to the schema for this entry when native schema output is enabled. Clear the field to remove it.', 'argus-seo' ) . '</p>';
+		echo '<p id="argus-native-custom-json-ld-error" class="notice notice-error inline" aria-live="polite" data-message="' . esc_attr( $error_message ) . '"' . ( $invalid ? '' : ' hidden' ) . '>' . esc_html( $invalid ? $error_message : '' ) . '</p>';
+	}
+
+	/**
+	 * Build a validation notice key scoped to the current editor and post.
+	 *
+	 * @param int $id Post ID.
+	 * @return string
+	 */
+	private function custom_json_ld_notice_key( $id ) {
+		return 'argus_native_notice_json_ld_' . get_current_user_id() . '_' . $id;
+	}
+
+	/**
+	 * Validate JSON-LD input without changing the saved JSON document.
+	 *
+	 * @param mixed $value Unslashed JSON source.
+	 * @return string|false JSON object or array, empty reset, or invalid input.
+	 */
+	public static function sanitize_custom_json_ld( $value ) {
+		if ( ! is_string( $value ) ) {
+			return false;
+		}
+
+		$value = trim( $value, " \t\r\n" );
+		if ( '' === $value ) {
+			return '';
+		}
+		if ( '{' !== $value[0] && '[' !== $value[0] ) {
+			return false;
+		}
+
+		json_decode( $value );
+		return JSON_ERROR_NONE === json_last_error() ? $value : false;
 	}
 
 	/**
@@ -190,12 +248,18 @@ final class Argus_Panoptes_Native_Controls {
 	private function persist( $id, $term ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- authorized() verifies the object-specific nonce and capability before this private method.
 		$data    = wp_unslash( $_POST['argus_native'] );
+		$json_ld = ! $term && isset( $data['custom_json_ld'] ) ? self::sanitize_custom_json_ld( $data['custom_json_ld'] ) : null;
 		$invalid = isset( $data['canonical'] ) && false === self::sanitize_canonical( $data['canonical'] );
 		foreach ( array( 'noindex', 'nofollow', 'sitemap_exclude' ) as $key ) {
 			$invalid = $invalid || ( isset( $data[ $key ] ) && ! in_array( $data[ $key ], array( '0', '1' ), true ) );
 		}
-		if ( $invalid ) {
-			set_transient( 'argus_native_notice_' . get_current_user_id(), 'invalid_fields', 60 );
+		if ( $invalid || false === $json_ld ) {
+			if ( $invalid ) {
+				set_transient( 'argus_native_notice_' . get_current_user_id(), 'invalid_fields', 60 );
+			}
+			if ( false === $json_ld ) {
+				set_transient( $this->custom_json_ld_notice_key( $id ), true, 60 );
+			}
 			return;
 		}
 		global $wpdb;
@@ -225,6 +289,16 @@ final class Argus_Panoptes_Native_Controls {
 				$delete( $id, self::PREFIX . $key );
 				$failed = $failed || ! empty( $wpdb->last_error );
 			}
+		}
+		if ( null !== $json_ld ) {
+			$expected['custom_json_ld'] = $json_ld;
+			if ( '' === $json_ld ) {
+				delete_post_meta( $id, self::CUSTOM_JSON_LD_META );
+			} else {
+				update_post_meta( $id, self::CUSTOM_JSON_LD_META, wp_slash( $json_ld ) );
+			}
+			$failed = $failed || ! empty( $wpdb->last_error );
+			delete_transient( $this->custom_json_ld_notice_key( $id ) );
 		}
 		wp_cache_delete( $id, $term ? 'term_meta' : 'post_meta' );
 		$get = $term ? 'get_term_meta' : 'get_post_meta';

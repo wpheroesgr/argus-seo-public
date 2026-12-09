@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Schedule and run background Panoptes scans with WP-Cron.
+ * Schedule and run background Argus scans with WP-Cron.
  */
 final class Argus_Panoptes_Scheduler {
 
@@ -177,7 +177,7 @@ final class Argus_Panoptes_Scheduler {
 				'scheduled_scan_completed',
 				! empty( $dashboard_data['ai_execution']['failed'] ) || ! empty( $dashboard_data['ai_execution']['skipped'] )
 					? __( 'Scheduled local scan completed; some AI reviews failed or were skipped. No automatic retry was made.', 'argus-seo' )
-					: __( 'Panoptes completed a scheduled background scan.', 'argus-seo' ),
+					: __( 'Argus completed a scheduled background scan.', 'argus-seo' ),
 				array(
 					'ai_execution'  => isset( $dashboard_data['ai_execution'] ) ? $dashboard_data['ai_execution'] : array(),
 					'site_score'    => isset( $dashboard_data['summary']['site_score'] ) ? (int) $dashboard_data['summary']['site_score'] : 0,
@@ -190,7 +190,7 @@ final class Argus_Panoptes_Scheduler {
 			Argus_Panoptes_Logger::error(
 				'system',
 				'scheduled_scan_failed',
-				__( 'Panoptes scheduled scan failed.', 'argus-seo' ),
+				__( 'Argus scheduled scan failed.', 'argus-seo' ),
 				array(
 					'frequency' => self::get_selected_frequency(),
 					'error'     => $throwable->getMessage(),
@@ -200,7 +200,7 @@ final class Argus_Panoptes_Scheduler {
 	}
 
 	/**
-	 * Clear any scheduled Panoptes scan events.
+	 * Clear any scheduled Argus scan events.
 	 */
 	public static function clear_scheduled_scan() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );

@@ -42,7 +42,29 @@ final class Argus_Panoptes_Native_Social_Schema {
 		if ( $social ) {
 			$this->social( $context ); }
 		if ( $schema ) {
-			$this->schema( $context ); }
+			$this->schema( $context );
+			$this->output_custom_schema( $context['post'] );
+		}
+	}
+
+	/**
+	 * Emit the saved JSON as a separate script for the resolved public entry.
+	 *
+	 * @param WP_Post|null $post Entry supplying the schema for this request.
+	 */
+	private function output_custom_schema( $post ) {
+		if ( ! $post instanceof WP_Post ) {
+			return;
+		}
+
+		$json = Argus_Panoptes_Native_Controls::sanitize_custom_json_ld( get_post_meta( $post->ID, Argus_Panoptes_Native_Controls::CUSTOM_JSON_LD_META, true ) );
+		if ( false === $json || '' === $json ) {
+			return;
+		}
+
+		// In valid JSON a literal "<" only appears inside a string. Escape it without changing numbers or JSON escapes.
+		$json = str_replace( '<', '\\u003C', $json );
+		echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Validated JSON with every literal "<" escaped for the script context.
 	}
 
 	/**

@@ -394,7 +394,7 @@ final class Argus_Panoptes_Site_Analyzer {
 	}
 
 	/**
-	 * Describe one metadata value against Panoptes length heuristics.
+	 * Describe one metadata value against Argus length heuristics.
 	 *
 	 * @param string $field Field type.
 	 * @param string $value Metadata value.
@@ -469,7 +469,7 @@ final class Argus_Panoptes_Site_Analyzer {
 		return array(
 			'type'        => 'presentation',
 			'label'       => __( 'Presentation site', 'argus-seo' ),
-			'description' => __( 'No product catalog was detected. Panoptes focuses on pages and articles.', 'argus-seo' ),
+			'description' => __( 'No product catalog was detected. Argus focuses on pages and articles.', 'argus-seo' ),
 			'reason'      => __( 'The current site looks like a standard business, service, or editorial site.', 'argus-seo' ),
 			'post_types'  => array( 'page', 'post' ),
 		);
@@ -646,7 +646,7 @@ final class Argus_Panoptes_Site_Analyzer {
 				'warning',
 				12,
 				__( 'Missing short description', 'argus-seo' ),
-				__( 'This product has no manual short description or excerpt, so Panoptes has less material for meta description suggestions.', 'argus-seo' )
+				__( 'This product has no manual short description or excerpt, so Argus has less material for meta description suggestions.', 'argus-seo' )
 			);
 		}
 
@@ -826,7 +826,7 @@ final class Argus_Panoptes_Site_Analyzer {
 				__( 'No dedicated SEO title', 'argus-seo' ),
 				sprintf(
 					/* translators: %s: SEO integration label. */
-					__( 'No dedicated SEO title is saved in %s yet. Panoptes can suggest one in the editor panel.', 'argus-seo' ),
+					__( 'No dedicated SEO title is saved in %s yet. Argus can suggest one in the editor panel.', 'argus-seo' ),
 					$storage_label
 				)
 			);
@@ -867,7 +867,7 @@ final class Argus_Panoptes_Site_Analyzer {
 				__( 'Missing meta description', 'argus-seo' ),
 				sprintf(
 					/* translators: 1: content subject, 2: SEO integration label. */
-					__( '%1$s has no dedicated meta description saved in %2$s yet. Panoptes can suggest one directly in the editor panel.', 'argus-seo' ),
+					__( '%1$s has no dedicated meta description saved in %2$s yet. Argus can suggest one directly in the editor panel.', 'argus-seo' ),
 					$content_subject,
 					$storage_label
 				)
@@ -1380,7 +1380,7 @@ final class Argus_Panoptes_Site_Analyzer {
 	}
 
 	/**
-	 * Describe what Panoptes is auditing for a post type.
+	 * Describe what Argus is auditing for a post type.
 	 *
 	 * @param string $post_type    Post type slug.
 	 * @param string $profile_type Site profile type.
@@ -1675,7 +1675,7 @@ final class Argus_Panoptes_Site_Analyzer {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'scan_snapshot_saved',
-			__( 'Panoptes stored a new site scan snapshot.', 'argus-seo' ),
+			__( 'Argus stored a new site scan snapshot.', 'argus-seo' ),
 			array(
 				'scan_id'                  => $scan_id,
 				'profile_type'             => isset( $profile['type'] ) ? (string) $profile['type'] : '',

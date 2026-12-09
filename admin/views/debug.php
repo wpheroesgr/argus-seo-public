@@ -30,10 +30,10 @@ $provider_status = isset( $ai['provider_readiness'] ) && is_array( $ai['provider
 <div class="wrap argus-seo-dashboard argus-seo-debug-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Support', 'argus-seo' ); ?></p>
-		<h1><?php esc_html_e( 'Panoptes Debug', 'argus-seo' ); ?></h1>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Support', 'argus-seo' ); ?></p>
+		<h1><?php esc_html_e( 'Argus Debug', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
-			<?php esc_html_e( 'Use this screen when testing Argus SEO on a live installation. It collects only the local diagnostics a site admin needs: environment state, integrations, Panoptes storage health, and recent warnings or errors.', 'argus-seo' ); ?>
+			<?php esc_html_e( 'Use this screen when testing Argus SEO on a live installation. It collects only the local diagnostics a site admin needs: environment state, integrations, Argus storage health, and recent warnings or errors.', 'argus-seo' ); ?>
 		</p>
 		<p class="argus-seo-note">
 			<?php esc_html_e( 'The export does not include API keys or full post content. Share the summary or download bundle when reporting a bug or compatibility issue.', 'argus-seo' ); ?>
@@ -142,7 +142,7 @@ $provider_status = isset( $ai['provider_readiness'] ) && is_array( $ai['provider
 
 		<div class="argus-seo-card">
 			<div class="argus-seo-card-heading">
-				<h2><?php esc_html_e( 'Panoptes State', 'argus-seo' ); ?></h2>
+				<h2><?php esc_html_e( 'Argus State', 'argus-seo' ); ?></h2>
 			</div>
 			<dl class="argus-seo-kv-list">
 				<div><dt><?php esc_html_e( 'Plugin Version', 'argus-seo' ); ?></dt><dd><?php echo esc_html( isset( $plugin_state['version'] ) ? $plugin_state['version'] : '' ); ?></dd></div>
@@ -220,7 +220,7 @@ $provider_status = isset( $ai['provider_readiness'] ) && is_array( $ai['provider
 			<h2><?php esc_html_e( 'Latest Scan Snapshot', 'argus-seo' ); ?></h2>
 		</div>
 		<?php if ( empty( $latest_scan ) ) : ?>
-			<p class="argus-seo-card-copy"><?php esc_html_e( 'No saved Panoptes scan exists yet. Run a scan from Scan History to create the first snapshot.', 'argus-seo' ); ?></p>
+			<p class="argus-seo-card-copy"><?php esc_html_e( 'No saved Argus scan exists yet. Run a scan from Scan History to create the first snapshot.', 'argus-seo' ); ?></p>
 		<?php else : ?>
 			<div class="argus-seo-stats">
 				<div class="argus-seo-stat-card">
@@ -273,7 +273,7 @@ $provider_status = isset( $ai['provider_readiness'] ) && is_array( $ai['provider
 			<h2><?php esc_html_e( 'Recent Warnings & Errors', 'argus-seo' ); ?></h2>
 		</div>
 		<?php if ( empty( $recent_logs ) ) : ?>
-			<p class="argus-seo-card-copy"><?php esc_html_e( 'Panoptes has not recorded recent warnings or errors in the local site-admin logs.', 'argus-seo' ); ?></p>
+			<p class="argus-seo-card-copy"><?php esc_html_e( 'Argus has not recorded recent warnings or errors in the local site-admin logs.', 'argus-seo' ); ?></p>
 		<?php else : ?>
 			<div class="argus-seo-table-wrap">
 				<table class="argus-seo-table">

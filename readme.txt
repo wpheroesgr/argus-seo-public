@@ -4,7 +4,7 @@ Tags: seo, metadata, woocommerce, ai, content optimization
 Requires at least: 6.5
 Tested up to: 6.9.4
 Requires PHP: 8.2
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Argus SEO combines local on-site analysis and metadata workflows with standalone
 
 It helps site owners with:
 
-* Panoptes SEO score and issue discovery
+* Argus SEO score and issue discovery
 * Meta title and description suggestions
 * Page, post, product, category, and brand metadata workflows
 * Suggestions center, scan history, local logs, and debug diagnostics
@@ -35,7 +35,7 @@ Native output is suppressed when a recognized SEO owner is active. Mode transiti
 
 The declared minimums are WordPress 6.5 and PHP 7.4, not certification of every runtime/theme combination. Exact installed-package and minimum-runtime QA remain release gates. Native output is a bounded baseline, not complete SEO-suite parity, comprehensive structured-data validation or a ranking/rich-result guarantee. AI reasons over supplied data, not live web search or competitor crawling.
 
-The plugin is inspired by Argus Panoptes, the all-seeing guardian of Greek mythology.
+The plugin is inspired by Argus, the all-seeing guardian of Greek mythology.
 
 == External services ==
 
@@ -95,6 +95,13 @@ Yes. Argus SEO includes product-aware auditing and SEO workflows for products, p
 == Changelog ==
 
 <!-- ARGUS:CHANGELOG:START -->
+= 1.7.0 =
+
+* Add custom structured data to individual entries and use Argus branding across the plugin.
+* Add a JSON-LD field for posts, pages and supported public custom post types. Invalid JSON shows an inline error and preserves the saved value.
+* Output the custom JSON-LD once per entry alongside the automatic schema when native schema is enabled.
+* Rename the editor panel to Argus Assistant and update the name throughout the admin interface and diagnostics.
+
 = 1.6.1 =
 
 * Update the Stoa artwork and Kirke module card.
@@ -112,7 +119,7 @@ Yes. Argus SEO includes product-aware auditing and SEO workflows for products, p
 == Upgrade Notice ==
 
 <!-- ARGUS:UPGRADE_NOTICE:START -->
-= 1.6.1 =
+= 1.7.0 =
 
-Update the Stoa artwork and Kirke module card.
+Add custom structured data to individual entries and use Argus branding across the plugin.
 <!-- ARGUS:UPGRADE_NOTICE:END -->

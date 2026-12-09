@@ -223,7 +223,7 @@ final class Argus_Panoptes {
 
 		add_submenu_page(
 			'argus-seo',
-			__( 'Panoptes Suggestions', 'argus-seo' ),
+			__( 'Argus Suggestions', 'argus-seo' ),
 			__( 'Suggestions', 'argus-seo' ),
 			'manage_options',
 			'argus-seo-suggestions',
@@ -232,7 +232,7 @@ final class Argus_Panoptes {
 
 		add_submenu_page(
 			'argus-seo',
-			__( 'Panoptes Scan History', 'argus-seo' ),
+			__( 'Argus Scan History', 'argus-seo' ),
 			__( 'Scan History', 'argus-seo' ),
 			'manage_options',
 			'argus-seo-history',
@@ -268,7 +268,7 @@ final class Argus_Panoptes {
 
 		add_submenu_page(
 			'argus-seo',
-			__( 'Panoptes Logs', 'argus-seo' ),
+			__( 'Argus Logs', 'argus-seo' ),
 			__( 'Logs', 'argus-seo' ),
 			'manage_options',
 			'argus-seo-logs',
@@ -277,7 +277,7 @@ final class Argus_Panoptes {
 
 		add_submenu_page(
 			'argus-seo',
-			__( 'Panoptes Debug', 'argus-seo' ),
+			__( 'Argus Debug', 'argus-seo' ),
 			__( 'Debug', 'argus-seo' ),
 			'manage_options',
 			'argus-seo-debug',
@@ -447,6 +447,9 @@ final class Argus_Panoptes {
 			}
 
 			wp_enqueue_script( 'argus-ai-editor', ARGUS_PANOPTES_URL . 'admin/js/argus-ai-editor.js', array(), ARGUS_PANOPTES_VERSION, true );
+			if ( Argus_Panoptes_SEO_Mode::is_native( $this->seo_integrations ) ) {
+				wp_enqueue_script( 'argus-native-json-ld', ARGUS_PANOPTES_URL . 'admin/js/argus-native-json-ld.js', array(), ARGUS_PANOPTES_VERSION, true );
+			}
 			if ( method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
 				$meta_panel_js_path = ARGUS_PANOPTES_PATH . 'admin/js/argus-seo-meta-panel.js';
 				wp_enqueue_script( 'argus-seo-meta-panel', ARGUS_PANOPTES_URL . 'admin/js/argus-seo-meta-panel.js', array(), file_exists( $meta_panel_js_path ) ? (string) filemtime( $meta_panel_js_path ) : ARGUS_PANOPTES_VERSION, true );
@@ -630,7 +633,7 @@ final class Argus_Panoptes {
 	 */
 	public function render_suggestions_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access Panoptes suggestions.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to access Argus suggestions.', 'argus-seo' ) );
 		}
 
 		$suggestions_center = $this->suggestions_center;
@@ -645,7 +648,7 @@ final class Argus_Panoptes {
 	 */
 	public function render_scan_history_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access Panoptes scan history.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to access Argus scan history.', 'argus-seo' ) );
 		}
 
 		$history_data = $this->scan_history->get_view_data();
@@ -658,7 +661,7 @@ final class Argus_Panoptes {
 	 */
 	public function render_logs_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access Panoptes logs.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to access Argus logs.', 'argus-seo' ) );
 		}
 
 		$logs_data = $this->logs->get_view_data();
@@ -671,7 +674,7 @@ final class Argus_Panoptes {
 	 */
 	public function render_debug_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access Panoptes debug tools.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to access Argus debug tools.', 'argus-seo' ) );
 		}
 
 		$debug_data = $this->debug->get_view_data();

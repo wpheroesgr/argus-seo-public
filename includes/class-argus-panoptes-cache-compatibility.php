@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Purge known caches after Panoptes metadata changes.
+ * Purge known caches after Argus metadata changes.
  */
 final class Argus_Panoptes_Cache_Compatibility {
 
@@ -87,7 +87,7 @@ final class Argus_Panoptes_Cache_Compatibility {
 		}
 
 		/**
-		 * Fire after Panoptes requests cache invalidation for a post.
+		 * Fire after Argus requests cache invalidation for a post.
 		 *
 		 * Use this hook to integrate with cache plugins not handled directly by Argus SEO.
 		 *

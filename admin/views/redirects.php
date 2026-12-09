@@ -24,7 +24,7 @@ $argus_messages = array(
 <div class="wrap argus-seo-dashboard argus-seo-redirects-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Routes', 'argus-seo' ); ?></p>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Routes', 'argus-seo' ); ?></p>
 		<h1><?php esc_html_e( 'Redirects & 404 Log', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
 			<?php esc_html_e( 'Exact-path 301 and 302 redirects to pages on this site, plus a capped log of missing URLs. The log stores only the path, hit count and dates; no IP addresses, user agents or referrers.', 'argus-seo' ); ?>

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Render and persist the Panoptes metadata panel on supported edit screens.
+ * Render and persist the Argus metadata panel on supported edit screens.
  */
 final class Argus_Panoptes_Meta_Panel {
 
@@ -128,7 +128,7 @@ final class Argus_Panoptes_Meta_Panel {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'meta_panel_saved',
-			__( 'Panoptes saved SEO metadata from the editor panel.', 'argus-seo' ),
+			__( 'Argus saved SEO metadata from the editor panel.', 'argus-seo' ),
 			array(
 				'post_id'     => $post_id,
 				'field'       => $field,
@@ -154,7 +154,7 @@ final class Argus_Panoptes_Meta_Panel {
 		foreach ( $this->seo_integrations->get_supported_post_types() as $post_type ) {
 			add_meta_box(
 				'argus-panoptes-meta-panel',
-				__( 'Panoptes Assistant', 'argus-seo' ),
+				__( 'Argus Assistant', 'argus-seo' ),
 				array( $this, 'render_meta_box' ),
 				$post_type,
 				'normal',
@@ -296,7 +296,7 @@ final class Argus_Panoptes_Meta_Panel {
 			Argus_Panoptes_Logger::warning(
 				'activity',
 				'meta_panel_save_failed',
-				__( 'Panoptes could not save SEO metadata from the editor panel.', 'argus-seo' ),
+				__( 'Argus could not save SEO metadata from the editor panel.', 'argus-seo' ),
 				array( 'post_id' => $post_id )
 			);
 			return;
@@ -314,7 +314,7 @@ final class Argus_Panoptes_Meta_Panel {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'meta_panel_saved',
-			__( 'Panoptes saved SEO metadata from the editor panel.', 'argus-seo' ),
+			__( 'Argus saved SEO metadata from the editor panel.', 'argus-seo' ),
 			array(
 				'post_id'                       => $post_id,
 				'post_type'                     => $post->post_type,

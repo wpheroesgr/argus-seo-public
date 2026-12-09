@@ -40,7 +40,7 @@ final class Argus_Panoptes_WooCommerce_Support {
 			return array(
 				'type'        => 'ecommerce',
 				'label'       => __( 'E-commerce site', 'argus-seo' ),
-				'description' => __( 'WooCommerce or a store-ready product catalog is active. Panoptes analyzes pages, articles, and products.', 'argus-seo' ),
+				'description' => __( 'WooCommerce or a store-ready product catalog is active. Argus analyzes pages, articles, and products.', 'argus-seo' ),
 				'reason'      => __( 'A product catalog with store signals was detected, so product-level checks are enabled.', 'argus-seo' ),
 				'post_types'  => array( 'page', 'post', 'product' ),
 			);
@@ -50,7 +50,7 @@ final class Argus_Panoptes_WooCommerce_Support {
 			return array(
 				'type'        => 'product-showcase',
 				'label'       => __( 'Product presentation site', 'argus-seo' ),
-				'description' => __( 'Product presentation content was detected without a full e-commerce stack. Panoptes analyzes pages, articles, and product entries.', 'argus-seo' ),
+				'description' => __( 'Product presentation content was detected without a full e-commerce stack. Argus analyzes pages, articles, and product entries.', 'argus-seo' ),
 				'reason'      => __( 'Published product entries were found, so product pages are included in the audit.', 'argus-seo' ),
 				'post_types'  => array( 'page', 'post', 'product' ),
 			);

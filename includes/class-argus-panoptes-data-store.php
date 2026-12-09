@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Persist Panoptes-owned data in dedicated custom tables.
+ * Persist Argus-owned data in dedicated custom tables.
  */
 final class Argus_Panoptes_Data_Store {
 
@@ -335,7 +335,7 @@ final class Argus_Panoptes_Data_Store {
 	}
 
 	/**
-	 * Return whether every Panoptes table exists.
+	 * Return whether every Argus table exists.
 	 *
 	 * @return bool
 	 */
@@ -350,7 +350,7 @@ final class Argus_Panoptes_Data_Store {
 	}
 
 	/**
-	 * Return every Panoptes table name keyed by its storage area.
+	 * Return every Argus table name keyed by its storage area.
 	 *
 	 * @return array<string, string>
 	 */
@@ -755,7 +755,7 @@ final class Argus_Panoptes_Data_Store {
 	}
 
 	/**
-	 * Drop all Panoptes custom tables.
+	 * Drop all Argus custom tables.
 	 */
 	public static function drop_tables() {
 		global $wpdb;
@@ -868,7 +868,7 @@ final class Argus_Panoptes_Data_Store {
 	}
 
 	/**
-	 * Return existence and row counts for Panoptes storage tables.
+	 * Return existence and row counts for Argus storage tables.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -2020,7 +2020,7 @@ final class Argus_Panoptes_Data_Store {
 	}
 
 	/**
-	 * Return the number of rows in one Panoptes table.
+	 * Return the number of rows in one Argus table.
 	 *
 	 * @param string $table_name Table name.
 	 * @return int

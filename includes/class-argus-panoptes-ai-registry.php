@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Central registry for Panoptes AI providers and model metadata.
+ * Central registry for Argus AI providers and model metadata.
  */
 final class Argus_Panoptes_AI_Registry {
 
@@ -34,7 +34,7 @@ final class Argus_Panoptes_AI_Registry {
 				'requires_api_key'  => true,
 				'managed_service'   => false,
 				'available_in'      => array( 'free', 'paid' ),
-				'description'       => __( 'Bring your own OpenAI API key and let Panoptes use your preferred OpenAI model.', 'argus-seo' ),
+				'description'       => __( 'Bring your own OpenAI API key and let Argus use your preferred OpenAI model.', 'argus-seo' ),
 			),
 			'gemini'  => array(
 				'label'             => __( 'Gemini / Google', 'argus-seo' ),

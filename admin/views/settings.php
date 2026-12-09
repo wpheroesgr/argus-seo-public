@@ -42,7 +42,7 @@ $import_wizard_payload    = array(
 	'nonce'     => isset( $import_wizard['nonce'] ) ? (string) $import_wizard['nonce'] : '',
 	'batchSize' => $import_batch_size,
 	'strings'   => array(
-		'working'  => __( 'Panoptes is importing metadata…', 'argus-seo' ),
+		'working'  => __( 'Argus is importing metadata…', 'argus-seo' ),
 		'starting' => __( 'Preparing the import wizard…', 'argus-seo' ),
 		'done'     => __( 'Import completed.', 'argus-seo' ),
 		'error'    => __( 'The import could not finish. Please try again.', 'argus-seo' ),
@@ -99,7 +99,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 		?>
 		<div class="notice argus-seo-admin-notice notice-<?php echo esc_attr( $test_notice_class ); ?> is-dismissible" role="status">
 			<p>
-				<strong><?php echo esc_html( isset( $provider_choices[ $test_notice['provider'] ] ) ? $provider_choices[ $test_notice['provider'] ] : __( 'Panoptes AI', 'argus-seo' ) ); ?>:</strong>
+				<strong><?php echo esc_html( isset( $provider_choices[ $test_notice['provider'] ] ) ? $provider_choices[ $test_notice['provider'] ] : __( 'Argus AI', 'argus-seo' ) ); ?>:</strong>
 				<?php echo esc_html( $test_notice['message'] ); ?>
 			</p>
 		</div>
@@ -193,7 +193,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 				<section id="argus-scope" tabindex="-1" class="argus-seo-form-section argus-seo-form-panel">
 					<div class="argus-seo-section-heading">
 						<h2><?php esc_html_e( 'Scan Scope', 'argus-seo' ); ?></h2>
-						<p><?php esc_html_e( 'Start here: choose the main content types Panoptes should review on this site.', 'argus-seo' ); ?></p>
+						<p><?php esc_html_e( 'Start here: choose the main content types Argus should review on this site.', 'argus-seo' ); ?></p>
 					</div>
 
 					<div class="argus-seo-checkbox-grid">
@@ -211,7 +211,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 					</div>
 
 					<p class="description">
-						<?php esc_html_e( 'If nothing or everything is selected, Panoptes scans all supported public content types, including ones added later.', 'argus-seo' ); ?>
+						<?php esc_html_e( 'If nothing or everything is selected, Argus scans all supported public content types, including ones added later.', 'argus-seo' ); ?>
 					</p>
 					<?php if ( $force_products_enabled ) : ?>
 						<p class="description">
@@ -237,7 +237,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 				<section id="argus-schedule" tabindex="-1" class="argus-seo-form-section argus-seo-form-panel">
 					<div class="argus-seo-section-heading">
 						<h2><?php esc_html_e( 'Scheduled Scans', 'argus-seo' ); ?></h2>
-						<p><?php esc_html_e( 'Choose how often Panoptes should run in the background so the dashboard stays ready without waiting for a manual scan.', 'argus-seo' ); ?></p>
+						<p><?php esc_html_e( 'Choose how often Argus should run in the background so the dashboard stays ready without waiting for a manual scan.', 'argus-seo' ); ?></p>
 					</div>
 
 					<div class="argus-seo-field-grid">
@@ -335,7 +335,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 								<input type="radio" name="argus_panoptes_provider_route_mode" value="manual" <?php checked( 'auto' !== $selected_provider_route ); ?> />
 								<span class="argus-seo-provider-route-card-body">
 									<span class="argus-seo-provider-route-title"><?php esc_html_e( 'One Provider', 'argus-seo' ); ?></span>
-									<span class="argus-seo-provider-route-copy"><?php esc_html_e( 'Keep Panoptes on one provider path that you choose.', 'argus-seo' ); ?></span>
+									<span class="argus-seo-provider-route-copy"><?php esc_html_e( 'Keep Argus on one provider path that you choose.', 'argus-seo' ); ?></span>
 									<span class="argus-seo-provider-route-meta"><strong><?php esc_html_e( 'Best for', 'argus-seo' ); ?>:</strong> <?php esc_html_e( 'Teams with a preferred provider or strict provider policy', 'argus-seo' ); ?></span>
 								</span>
 							</label>
@@ -506,7 +506,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 								<span class="argus-seo-import-step-index">2</span>
 								<div>
 									<strong><?php esc_html_e( 'Run import', 'argus-seo' ); ?></strong>
-									<p><?php esc_html_e( 'Panoptes moves metadata in small batches so the site stays responsive.', 'argus-seo' ); ?></p>
+									<p><?php esc_html_e( 'Argus moves metadata in small batches so the site stays responsive.', 'argus-seo' ); ?></p>
 								</div>
 							</div>
 							<div class="argus-seo-import-step">
@@ -591,7 +591,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 				<section id="argus-logs" tabindex="-1" class="argus-seo-form-section argus-seo-form-panel">
 					<div class="argus-seo-section-heading">
 						<h2><?php esc_html_e( 'Local Logs', 'argus-seo' ); ?></h2>
-						<p><?php esc_html_e( 'Optional housekeeping: keep local admin logs only for a short window so Panoptes stays lightweight on the site database.', 'argus-seo' ); ?></p>
+						<p><?php esc_html_e( 'Optional housekeeping: keep local admin logs only for a short window so Argus stays lightweight on the site database.', 'argus-seo' ); ?></p>
 					</div>
 
 					<div class="argus-seo-field-grid">
@@ -694,7 +694,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 
 			<section class="argus-seo-card">
 				<div class="argus-seo-section-heading">
-					<h2><?php esc_html_e( 'What Panoptes Will Do', 'argus-seo' ); ?></h2>
+					<h2><?php esc_html_e( 'What Argus Will Do', 'argus-seo' ); ?></h2>
 					<p><?php esc_html_e( 'A short explanation of the current scan setup.', 'argus-seo' ); ?></p>
 				</div>
 
@@ -748,7 +748,7 @@ foreach ( $effective_post_types as $post_type_key ) {
 					<div class="argus-seo-ai-breakdown argus-seo-ai-breakdown-compact">
 						<div class="argus-seo-section-heading">
 							<h3><?php esc_html_e( 'Estimated AI usage by task', 'argus-seo' ); ?></h3>
-							<p><?php esc_html_e( 'This is Panoptes planning inside WordPress, not exact provider billing usage.', 'argus-seo' ); ?></p>
+							<p><?php esc_html_e( 'This is Argus planning inside WordPress, not exact provider billing usage.', 'argus-seo' ); ?></p>
 						</div>
 						<div class="argus-seo-ai-breakdown-list">
 							<?php foreach ( $ai_plan['usage_breakdown'] as $usage_row ) : ?>

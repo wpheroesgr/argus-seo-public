@@ -18,8 +18,8 @@ $level_choices   = isset( $logs_data['level_choices'] ) ? $logs_data['level_choi
 <div class="wrap argus-seo-dashboard argus-seo-logs-page">
 	<div class="argus-seo-hero">
 		<img class="argus-seo-character" src="<?php echo esc_url( ARGUS_PANOPTES_URL . 'assets/plugin-details/icon-256x256.png' ); ?>" width="160" height="160" alt="" aria-hidden="true" />
-		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Panoptes Memory', 'argus-seo' ); ?></p>
-		<h1><?php esc_html_e( 'Panoptes Logs', 'argus-seo' ); ?></h1>
+		<p class="argus-seo-eyebrow"><?php esc_html_e( 'Argus Memory', 'argus-seo' ); ?></p>
+		<h1><?php esc_html_e( 'Argus Logs', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
 			<?php esc_html_e( 'Review only the local logs a site admin needs: scans, AI checks, metadata changes, suggestions, and integration activity.', 'argus-seo' ); ?>
 		</p>
@@ -93,7 +93,7 @@ $level_choices   = isset( $logs_data['level_choices'] ) ? $logs_data['level_choi
 		</div>
 
 		<?php if ( empty( $logs ) ) : ?>
-			<p class="argus-seo-card-copy"><?php esc_html_e( 'Panoptes has not written local admin logs for the current filter set yet.', 'argus-seo' ); ?></p>
+			<p class="argus-seo-card-copy"><?php esc_html_e( 'Argus has not written local admin logs for the current filter set yet.', 'argus-seo' ); ?></p>
 		<?php else : ?>
 			<div class="argus-seo-table-wrap">
 				<table class="argus-seo-table">

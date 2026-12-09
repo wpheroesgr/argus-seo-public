@@ -40,12 +40,12 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 		<p class="argus-seo-eyebrow"><?php esc_html_e( 'All-Seeing Analytics', 'argus-seo' ); ?></p>
 		<h1><?php esc_html_e( 'Argus SEO Dashboard', 'argus-seo' ); ?></h1>
 		<p class="argus-seo-intro">
-			<?php echo esc_html( isset( $profile['description'] ) ? $profile['description'] : __( 'Panoptes analyzes the current site structure and highlights SEO readiness signals.', 'argus-seo' ) ); ?>
+			<?php echo esc_html( isset( $profile['description'] ) ? $profile['description'] : __( 'Argus analyzes the current site structure and highlights SEO readiness signals.', 'argus-seo' ) ); ?>
 		</p>
 		<p class="argus-seo-note">
 			<?php
 			echo esc_html(
-				__( 'Panoptes keeps scans lightweight by reviewing only the most recent and most actionable content in each supported content type.', 'argus-seo' )
+				__( 'Argus keeps scans lightweight by reviewing only the most recent and most actionable content in each supported content type.', 'argus-seo' )
 			);
 			?>
 		</p>
@@ -58,7 +58,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 		</section>
 
 		<section class="argus-seo-stat-card argus-seo-stat-card-score argus-seo-score-tone-<?php echo esc_attr( isset( $summary['site_score_tone'] ) ? $summary['site_score_tone'] : 'fair' ); ?>">
-			<p class="argus-seo-stat-label"><?php esc_html_e( 'Panoptes Score', 'argus-seo' ); ?></p>
+			<p class="argus-seo-stat-label"><?php esc_html_e( 'Argus Score', 'argus-seo' ); ?></p>
 			<p class="argus-seo-stat-value"><?php echo esc_html( number_format_i18n( isset( $summary['site_score'] ) ? (int) $summary['site_score'] : 0 ) ); ?>/100</p>
 			<p class="argus-seo-stat-breakdown"><?php echo esc_html( isset( $summary['site_score_label'] ) ? $summary['site_score_label'] : '' ); ?></p>
 		</section>
@@ -74,7 +74,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 		</section>
 
 		<section class="argus-seo-stat-card">
-			<p class="argus-seo-stat-label"><?php esc_html_e( 'Panoptes Findings', 'argus-seo' ); ?></p>
+			<p class="argus-seo-stat-label"><?php esc_html_e( 'Argus Findings', 'argus-seo' ); ?></p>
 			<p class="argus-seo-stat-value"><?php echo esc_html( number_format_i18n( isset( $summary['issue_total'] ) ? (int) $summary['issue_total'] : 0 ) ); ?></p>
 			<p class="argus-seo-stat-breakdown">
 				<?php
@@ -95,7 +95,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 	<div class="argus-seo-grid">
 		<section class="argus-seo-card argus-seo-card-profile">
 			<div class="argus-seo-card-heading">
-				<h2><?php esc_html_e( 'Panoptes Site Profile', 'argus-seo' ); ?></h2>
+				<h2><?php esc_html_e( 'Argus Site Profile', 'argus-seo' ); ?></h2>
 				<span class="argus-seo-profile-badge argus-seo-profile-badge-<?php echo esc_attr( isset( $profile['type'] ) ? $profile['type'] : 'unknown' ); ?>">
 					<?php echo esc_html( isset( $profile['label'] ) ? $profile['label'] : __( 'Unknown', 'argus-seo' ) ); ?>
 				</span>
@@ -114,7 +114,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 
 		<section class="argus-seo-card argus-seo-card-coverage">
 			<div class="argus-seo-card-heading">
-				<h2><?php esc_html_e( 'Panoptes Coverage By Content Type', 'argus-seo' ); ?></h2>
+				<h2><?php esc_html_e( 'Argus Coverage By Content Type', 'argus-seo' ); ?></h2>
 			</div>
 
 			<div class="argus-seo-table-wrap">
@@ -124,8 +124,8 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 							<th scope="col"><?php esc_html_e( 'Content Type', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Published', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Scanned', 'argus-seo' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Panoptes Score', 'argus-seo' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Panoptes Findings', 'argus-seo' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Argus Score', 'argus-seo' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Argus Findings', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Estimated AI Load', 'argus-seo' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'Focus', 'argus-seo' ); ?></th>
 						</tr>
@@ -155,7 +155,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 	<div class="argus-seo-grid">
 		<section class="argus-seo-card argus-seo-card-ai">
 			<div class="argus-seo-card-heading">
-				<h2><?php esc_html_e( 'Panoptes AI Snapshot', 'argus-seo' ); ?></h2>
+				<h2><?php esc_html_e( 'Argus AI Snapshot', 'argus-seo' ); ?></h2>
 				<span class="argus-seo-pill"><?php echo esc_html( isset( $ai_plan['analysis_scale_label'] ) ? $ai_plan['analysis_scale_label'] : '' ); ?></span>
 			</div>
 
@@ -246,12 +246,12 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 
 		<section class="argus-seo-card argus-seo-card-low-score">
 			<div class="argus-seo-card-heading">
-				<h2><?php esc_html_e( 'Lowest Panoptes Scores', 'argus-seo' ); ?></h2>
+				<h2><?php esc_html_e( 'Lowest Argus Scores', 'argus-seo' ); ?></h2>
 			</div>
 
 			<?php if ( empty( $low_items ) ) : ?>
 				<p class="argus-seo-card-copy">
-					<?php esc_html_e( 'Panoptes has not scanned enough content yet to rank entries by score.', 'argus-seo' ); ?>
+					<?php esc_html_e( 'Argus has not scanned enough content yet to rank entries by score.', 'argus-seo' ); ?>
 				</p>
 			<?php else : ?>
 				<div class="argus-seo-low-list">
@@ -269,7 +269,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 								echo esc_html(
 									sprintf(
 										/* translators: 1: score label, 2: issue count, 3: estimated AI load label. */
-										__( 'Panoptes rates this %1$s, found %2$d issues, and expects a %3$s AI load for a deeper review.', 'argus-seo' ),
+										__( 'Argus rates this %1$s, found %2$d issues, and expects a %3$s AI load for a deeper review.', 'argus-seo' ),
 										$item['score_label'],
 										(int) $item['issue_count'],
 										strtolower( $get_ai_load_label( isset( $item['estimated_tokens'] ) ? (int) $item['estimated_tokens'] : 0 ) )
@@ -293,13 +293,13 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 
 	<section class="argus-seo-issues">
 		<div class="argus-seo-card-heading">
-			<h2><?php esc_html_e( 'Panoptes Recommendations', 'argus-seo' ); ?></h2>
+			<h2><?php esc_html_e( 'Argus Recommendations', 'argus-seo' ); ?></h2>
 		</div>
 
 		<?php if ( empty( $issues ) ) : ?>
 			<div class="argus-seo-card">
 				<p class="argus-seo-card-copy">
-					<?php esc_html_e( 'Panoptes did not detect priority findings in the current scan sample.', 'argus-seo' ); ?>
+					<?php esc_html_e( 'Argus did not detect priority findings in the current scan sample.', 'argus-seo' ); ?>
 				</p>
 			</div>
 		<?php else : ?>
@@ -326,7 +326,7 @@ $get_ai_load_label = static function ( $estimated_tokens ) {
 
 						<h3><?php echo esc_html( $issue['content_title'] ); ?></h3>
 						<p class="argus-seo-issue-rule"><?php echo esc_html( isset( $issue['primary_rule_label'] ) ? $issue['primary_rule_label'] : $issue['rule_label'] ); ?></p>
-						<p class="argus-seo-issue-voice"><?php esc_html_e( 'Panoptes says', 'argus-seo' ); ?></p>
+						<p class="argus-seo-issue-voice"><?php esc_html_e( 'Argus says', 'argus-seo' ); ?></p>
 						<p class="argus-seo-issue-message"><?php echo esc_html( $issue['message'] ); ?></p>
 						<?php if ( ! empty( $issue['additional_labels'] ) ) : ?>
 							<p class="argus-seo-meta-subtle">

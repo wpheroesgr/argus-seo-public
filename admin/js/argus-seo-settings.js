@@ -263,8 +263,8 @@
 					payload.message = payload.is_complete
 						? (
 							importState.total > 0
-								? 'Import complete. Panoptes synchronized ' + String( importState.processed ) + ' entries from ' + ( importState.sourceLabel || 'the selected source' ) + '.'
-								: 'Panoptes did not find any metadata to import from ' + ( importState.sourceLabel || 'the selected source' ) + '.'
+								? 'Import complete. Argus synchronized ' + String( importState.processed ) + ' entries from ' + ( importState.sourceLabel || 'the selected source' ) + '.'
+								: 'Argus did not find any metadata to import from ' + ( importState.sourceLabel || 'the selected source' ) + '.'
 						)
 						: (
 							'Imported ' + String( importState.processed ) + ' of ' + String( importState.total ) + ' entries so far. ' + String( remaining ) + ' still remain.'

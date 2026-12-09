@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Manage the Panoptes suggestions center workflow.
+ * Manage the Argus suggestions center workflow.
  */
 final class Argus_Panoptes_Suggestions_Center {
 
@@ -137,12 +137,12 @@ final class Argus_Panoptes_Suggestions_Center {
 		}
 
 		$messages = array(
-			'applied'      => __( 'Panoptes applied the selected suggestions to the active SEO target.', 'argus-seo' ),
-			'dismissed'    => __( 'Panoptes dismissed the selected suggestions.', 'argus-seo' ),
+			'applied'      => __( 'Argus applied the selected suggestions to the active SEO target.', 'argus-seo' ),
+			'dismissed'    => __( 'Argus dismissed the selected suggestions.', 'argus-seo' ),
 			'no_selection' => __( 'Select at least one content item before running a bulk action.', 'argus-seo' ),
 			'partial_sync' => __( 'At least one item was saved by the SEO provider but could not be synchronized to the Argus mirror. Affected suggestions were not marked applied; other items may have completed. Reload and retry affected items. Provider metadata has not been rolled back.', 'argus-seo' ),
 			'save_failed'  => __( 'At least one item could not be saved and was not marked applied. Other items may have completed. Reload, review the stored values and retry.', 'argus-seo' ),
-			'no_matches'   => __( 'Panoptes could not find actionable suggestions for the selected items.', 'argus-seo' ),
+			'no_matches'   => __( 'Argus could not find actionable suggestions for the selected items.', 'argus-seo' ),
 		);
 
 		$message = isset( $messages[ $notice ] ) ? $messages[ $notice ] : '';
@@ -167,7 +167,7 @@ final class Argus_Panoptes_Suggestions_Center {
 	 */
 	public function handle_request() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to manage Panoptes suggestions.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to manage Argus suggestions.', 'argus-seo' ) );
 		}
 
 		check_admin_referer( self::ACTION );
@@ -559,8 +559,8 @@ final class Argus_Panoptes_Suggestions_Center {
 		}
 
 		$messages = array(
-			'dismissed' => __( 'Panoptes dismissed suggestion items from the Suggestions Center.', 'argus-seo' ),
-			'applied'   => __( 'Panoptes applied suggestion items from the Suggestions Center.', 'argus-seo' ),
+			'dismissed' => __( 'Argus dismissed suggestion items from the Suggestions Center.', 'argus-seo' ),
+			'applied'   => __( 'Argus applied suggestion items from the Suggestions Center.', 'argus-seo' ),
 		);
 
 		$context = array(
@@ -574,7 +574,7 @@ final class Argus_Panoptes_Suggestions_Center {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'suggestions_' . $action,
-			isset( $messages[ $action ] ) ? $messages[ $action ] : __( 'Panoptes updated suggestion items.', 'argus-seo' ),
+			isset( $messages[ $action ] ) ? $messages[ $action ] : __( 'Argus updated suggestion items.', 'argus-seo' ),
 			$context
 		);
 	}

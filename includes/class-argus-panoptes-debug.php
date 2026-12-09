@@ -81,7 +81,7 @@ final class Argus_Panoptes_Debug {
 	 */
 	public function handle_export_request() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to export Panoptes debug data.', 'argus-seo' ) );
+			wp_die( esc_html__( 'You do not have permission to export Argus debug data.', 'argus-seo' ) );
 		}
 
 		check_admin_referer( self::EXPORT_ACTION );
@@ -545,7 +545,7 @@ final class Argus_Panoptes_Debug {
 		$lines[] = '- Theme: ' . ( isset( $environment['theme']['name'] ) ? $environment['theme']['name'] : '' ) . ' ' . ( isset( $environment['theme']['version'] ) ? $environment['theme']['version'] : '' );
 		$lines[] = '- WP_DEBUG / LOG: ' . ( ! empty( $environment['wp_debug'] ) ? 'true' : 'false' ) . ' / ' . ( ! empty( $environment['wp_debug_log'] ) ? 'true' : 'false' );
 		$lines[] = '';
-		$lines[] = 'Panoptes';
+		$lines[] = 'Argus';
 		$lines[] = '- Profile: ' . ( isset( $content['detected_profile']['label'] ) ? $content['detected_profile']['label'] : '' );
 		$lines[] = '- SEO integration: ' . ( isset( $integrations['seo_integration']['label'] ) ? $integrations['seo_integration']['label'] : '' );
 		$lines[] = '- Cache plugins: ' . ( ! empty( $integrations['cache_plugins'] ) ? implode( ', ', (array) $integrations['cache_plugins'] ) : 'None detected' );
@@ -577,7 +577,7 @@ final class Argus_Panoptes_Debug {
 		$lines[] = 'Recent Warnings / Errors';
 
 		if ( empty( $recent_logs ) ) {
-			$lines[] = '- None in the latest local Panoptes logs.';
+			$lines[] = '- None in the latest local Argus logs.';
 		} else {
 			foreach ( array_slice( $recent_logs, 0, 5 ) as $log ) {
 				$lines[] = '- [' . strtoupper( isset( $log['level'] ) ? (string) $log['level'] : 'info' ) . '] ' . ( isset( $log['message'] ) ? $log['message'] : '' );
@@ -627,7 +627,7 @@ final class Argus_Panoptes_Debug {
 		Argus_Panoptes_Logger::info(
 			'system',
 			'debug_export_generated',
-			__( 'Panoptes exported a local debug snapshot for support and live testing.', 'argus-seo' ),
+			__( 'Argus exported a local debug snapshot for support and live testing.', 'argus-seo' ),
 			array(
 				'format'                 => $format,
 				'latest_scan_id'         => isset( $latest_scan['id'] ) ? (int) $latest_scan['id'] : 0,

@@ -92,12 +92,12 @@ final class Argus_Panoptes_Scan_History {
 			'action'  => self::SCAN_ACTION,
 			'nonce'   => wp_create_nonce( self::SCAN_ACTION ),
 			'strings' => array(
-				'idle'       => __( 'Ready to run a fresh Panoptes scan snapshot.', 'argus-seo' ),
+				'idle'       => __( 'Ready to run a fresh Argus scan snapshot.', 'argus-seo' ),
 				'starting'   => __( 'Preparing the scan request...', 'argus-seo' ),
-				'scanning'   => __( 'Panoptes is scanning your current content profile...', 'argus-seo' ),
+				'scanning'   => __( 'Argus is scanning your current content profile...', 'argus-seo' ),
 				'finalizing' => __( 'Saving the snapshot and refreshing scan history...', 'argus-seo' ),
 				'complete'   => __( 'Scan complete. Opening the latest snapshot...', 'argus-seo' ),
-				'error'      => __( 'Panoptes could not complete the scan right now.', 'argus-seo' ),
+				'error'      => __( 'Argus could not complete the scan right now.', 'argus-seo' ),
 				'button'     => __( 'Scan now', 'argus-seo' ),
 				'running'    => __( 'Scanning...', 'argus-seo' ),
 			),
@@ -113,7 +113,7 @@ final class Argus_Panoptes_Scan_History {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'You do not have permission to run a Panoptes scan.', 'argus-seo' ),
+					'message' => __( 'You do not have permission to run a Argus scan.', 'argus-seo' ),
 				),
 				403
 			);
@@ -141,8 +141,8 @@ final class Argus_Panoptes_Scan_History {
 				'message'      => ! empty( $dashboard['ai_execution']['failed'] ) || ! empty( $dashboard['ai_execution']['skipped'] )
 					? __( 'Local scan completed. Some AI reviews failed or were skipped; inspect the execution counts. No automatic retry was made.', 'argus-seo' )
 					: ( $created_new
-					? __( 'Panoptes stored a fresh scan snapshot.', 'argus-seo' )
-					: __( 'Panoptes completed the scan. The latest snapshot was kept because no major content changes were detected.', 'argus-seo' ) ),
+					? __( 'Argus stored a fresh scan snapshot.', 'argus-seo' )
+					: __( 'Argus completed the scan. The latest snapshot was kept because no major content changes were detected.', 'argus-seo' ) ),
 				'summary'      => array(
 					'site_score'    => isset( $summary['site_score'] ) ? (int) $summary['site_score'] : 0,
 					'issue_total'   => isset( $summary['issue_total'] ) ? (int) $summary['issue_total'] : 0,

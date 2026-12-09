@@ -217,7 +217,7 @@ final class Argus_Panoptes_Term_Panel {
 			Argus_Panoptes_Logger::warning(
 				'activity',
 				'taxonomy_meta_save_failed',
-				__( 'Panoptes could not save SEO metadata for a taxonomy term.', 'argus-seo' ),
+				__( 'Argus could not save SEO metadata for a taxonomy term.', 'argus-seo' ),
 				array( 'term_id' => (int) $term_id )
 			);
 			return;
@@ -226,7 +226,7 @@ final class Argus_Panoptes_Term_Panel {
 		Argus_Panoptes_Logger::info(
 			'activity',
 			'taxonomy_meta_saved',
-			__( 'Panoptes saved SEO metadata for a supported taxonomy term.', 'argus-seo' ),
+			__( 'Argus saved SEO metadata for a supported taxonomy term.', 'argus-seo' ),
 			array(
 				'term_id'            => (int) $term_id,
 				'taxonomy'           => $term->taxonomy,
